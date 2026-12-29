@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 새해 행운의 선물이 도착했어요! - ZINO GAMES</title>
+  <!-- Open Graph (카톡·라인 링크 미리보기용) -->
+  <meta property="og:title" content="🎁 2027 새해 행운의 선물이 기다리고 있어요!" />
+  <meta property="og:description" content="터치해서 새해 특별한 선물을 열어보세요 ✨ - ZINO GAMES" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #02050f;
+      color: #f8fafc;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow: hidden;
+    }
+
+    /* 반짝이는 밤하늘 배경 */
+    .cosmic-bg {
+      background: radial-gradient(circle at 50% 25%, #1e1b4b 0%, #090d24 50%, #02050f 100%);
+    }
+
+    /* 별빛 반짝임 애니메이션 */
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #fde68a;
+      animation: twinkle var(--dur, 2.5s) ease-in-out infinite;
+      opacity: 0.2;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* 선물 상자 둥둥 떠다니는 효과 */
+    .gift-float {
+      animation: giftFloat 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.55));
+    }
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.05); }
+    }
+
+    /* 버튼 네온 펄스 효과 */
+    .btn-pulse {
+      animation: btnPulse 2s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.6), 0 0 40px rgba(245, 158, 11, 0.25);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 32px rgba(253, 224, 71, 0.9), 0 0 60px rgba(245, 158, 11, 0.45);
+      }
+    }
+
+    /* 골드 그라데이션 텍스트 */
+    .gold-text {
+      background: linear-gradient(90deg, #fde68a, #fbbf24, #ffffff, #fde047);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* 커버 화면 부드럽게 사라지는 효과 */
+    .fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+  </style>
+</head>
+<body class="cosmic-bg relative flex items-center justify-center">
+
+  <!-- 1단계: 포장지 커버 화면 (처음 링크 열었을 때 보임) -->
+  <div id="coverScreen" class="fixed inset-0 z-20 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+    <!-- 배경 별빛 컨테이너 -->
+    <div id="starsContainer" class="absolute inset-0 pointer-events-none"></div>
+
+    <!-- 상단 로고 배지 -->
+    <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/45 bg-slate-950/60 backdrop-blur-md mb-7">
+      <span class="text-xs font-black tracking-[0.2em] text-amber-300">2027</span>
+      <span class="w-px h-3 bg-amber-300/40"></span>
+      <span class="text-xs font-extrabold tracking-[0.16em] text-cyan-200">ZINO GAMES</span>
+    </div>
+
+    <!-- 선물 아이콘 -->
+    <div class="relative z-10 text-7xl sm:text-8xl mb-6 gift-float select-none cursor-pointer" id="giftIcon">
+      🎁
+    </div>
+
+    <!-- 안내 문구 -->
+    <h1 class="relative z-10 text-2xl sm:text-3xl font-black gold-text leading-snug mb-3">
+      새해 행운의 선물이<br />기다리고 있어요!
+    </h1>
+    <p class="relative z-10 text-sm sm:text-base text-slate-300/90 font-medium mb-8">
+      소리를 켜고 아래 버튼을 터치해 보세요 ✨
+    </p>
+
+    <!-- 터치 버튼 -->
+    <button id="openBtn" class="relative z-10 px-9 py-4 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 text-base sm:text-lg font-black tracking-wide btn-pulse cursor-pointer active:scale-95 transition">
+      ✨ 터치해서 선물 열기
+    </button>
+
+    <p class="relative z-10 mt-10 text-[11px] text-slate-400/80 tracking-widest">
+      HAPPY NEW YEAR 2027 · ZINO GAMES
+    </p>
+  </div>
+
+  <!-- 2단계: 동영상 전체 화면 재생 영역 -->
+  <div id="videoScreen" class="hidden fixed inset-0 z-10 bg-black flex items-center justify-center">
+    <video
+      id="giftVideo"
+      src="newyear.mp4"
+      class="w-full h-full object-contain sm:object-cover max-w-[540px]"
+      playsinline
+      webkit-playsinline
+      controls
+      preload="auto"
+    ></video>
+
+    <!-- 다시 보기 버튼 (영상 종료 시 표시) -->
+    <button id="replayBtn" class="hidden fixed bottom-10 left-1/2 -translate-x-1/2 z-30 px-6 py-3 rounded-full bg-slate-900/85 border border-amber-300/60 text-amber-200 text-sm font-bold backdrop-blur-md shadow-xl active:scale-95 transition cursor-pointer">
+      🔄 처음부터 다시 보기
+    </button>
+  </div>
+
+  <script>
+    // 배경 별빛 생성
+    const starsContainer = document.getElementById('starsContainer');
+    for (let i = 0; i < 45; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3.5 + 1.5;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty('--dur', `${1.8 + Math.random() * 2.5}s`);
+      star.style.animationDelay = `${Math.random() * 2}s`;
+      starsContainer.appendChild(star);
+    }
+
+    const coverScreen = document.getElementById('coverScreen');
+    const videoScreen = document.getElementById('videoScreen');
+    const giftVideo = document.getElementById('giftVideo');
+    const openBtn = document.getElementById('openBtn');
+    const giftIcon = document.getElementById('giftIcon');
+    const replayBtn = document.getElementById('replayBtn');
+
+    function openGift() {
+      // 포장지 화면 숨기고 영상 화면 표시
+      videoScreen.classList.remove('hidden');
+      coverScreen.classList.add('fade-out');
+
+      // 사용자 터치 직후이므로 소리 켜고 자동 재생 가능
+      giftVideo.muted = false;
+      giftVideo.currentTime = 0;
+      const playPromise = giftVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          console.log('재생 오류:', err);
+        });
+      }
+
+      setTimeout(() => {
+        coverScreen.classList.add('hidden');
+      }, 650);
+    }
+
+    openBtn.addEventListener('click', openGift);
+    giftIcon.addEventListener('click', openGift);
+
+    // 영상이 끝나면 '다시 보기' 버튼 표시
+    giftVideo.addEventListener('ended', () => {
+      replayBtn.classList.remove('hidden');
+    });
+
+    replayBtn.addEventListener('click', () => {
+      replayBtn.classList.add('hidden');
+      giftVideo.currentTime = 0;
+      giftVideo.play();
+    });
+  </script>
+</body>
+</html>
